@@ -18,8 +18,7 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                //.httpBasic(Customizer.withDefaults())
-                .formLogin(Customizer.withDefaults())
+                .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/", "/public").permitAll()
                         .requestMatchers("/user/**").hasRole("USER")
@@ -41,8 +40,6 @@ public class SecurityConfig {
                 .password(passwordEncoder().encode("password"))
                 .roles("USER", "ADMIN")
                 .build();
-        IO.println(user.getPassword());
-        IO.println(admin.getPassword());
         return new InMemoryUserDetailsManager(user, admin);
     }
 
